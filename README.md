@@ -7,9 +7,15 @@ Two free, single-file tests for people building inventory and storefront pages. 
 | A keyboard scanner dropped the first zeros or moved focus to the next field. | [Barcode scanner test](https://waycheck-labs.xiayi-3251.chatgpt.site/barcode-scanner-test?via=github) | [scanner.html](scanner.html) |
 | Two “Buy now” buttons have the same label but one links to last season’s product. | [Buy button check](https://waycheck-labs.xiayi-3251.chatgpt.site/buy-button-check?via=github) | [button.html](button.html) |
 
+[Print a Code 128 test sheet (A4 PDF)](code128-test.pdf) · [Preview the test labels](code128-test.png) · [Download both offline tools (ZIP)](https://github.com/liuguolai/waycheck-store-tools/archive/refs/tags/v1.0.0.zip)
+
+Print at 100%. Compare the first two labels before importing inventory. Only the first should show three leading zeros. The third label begins with an uppercase A. Software decoding was checked with ZXing. Verify the printed labels on your own equipment.
+
 On GitHub, open either HTML file and use **Download raw file**. Open the saved file in a recent desktop Chrome or Edge browser. Both tools have Chinese and English controls.
 
 ## 扫码枪没有自动提交，还是货号丢了零？
+
+[下载 A4 测试卡](code128-test.pdf)或[查看测试码图片](code128-test.png)。原尺寸打印后依次扫 `000152`、`152`、`A000152`，预期分别为 6、3、7 个字符。第一组开头有 3 个零，第三组的零在字母后面。条码已用软件解码验证，实体设备需自行实测。
 
 打开[扫码枪键盘自检](https://waycheck-labs.xiayi-3251.chatgpt.site/barcode-scanner-test?lang=zh&via=github)，点击输入区，用键盘输入 `000152` 并按回车，也可以用键盘模式的扫码枪扫一张已知测试标签。
 
@@ -31,7 +37,11 @@ Try the [sample HTML](sample.txt) with these inputs.
 | Link text | `Buy now` |
 | Expected target | `https://shop.example/buy/mug` |
 
-The second link still points to the old product. Check the footer template before launching. The checker reads static anchors in an inert HTML template. It does not run imported scripts, visit links, compute page layout, or test a payment.
+The second link still points to the old product. Check the footer template before launching.
+
+**上线前的最后一步**　检查结果里若有两个同名按钮，按文档顺序检查每个链接。示例中第二个在页脚。把测试副本中的 `/buy/old-mug` 改成 `/buy/mug` 再复查。链接一致后，还要用手机查看滚动到底部时，悬浮栏是否挡住按钮。
+
+The checker reads static anchors in an inert HTML template. It does not run imported scripts, visit links, compute page layout, or test a payment.
 
 ## For projects that need more
 
