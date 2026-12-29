@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Button Check · CartBeacon</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#122e38;background:#f5f7f8;font:15px/1.5 'Segoe UI',Arial,'Microsoft YaHei',sans-serif}
+main{width:min(1130px,92vw);margin:auto;padding-bottom:28px}
+header,.brand,.actions,.between,.bar,footer,.pair,.meta{display:flex;align-items:center;gap:10px}
+header,.between,footer{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid #d3dde0}
+.brand{font-weight:700;letter-spacing:-.7px;font-size:22px}.brand svg{width:34px}.meta{gap:24px}
+small,.sub,footer{color:#526973;font-size:13px}.dot{display:inline-block;background:#1c937f;border-radius:50%;width:8px;height:8px;margin-right:7px}
+button,.link,.pick{font:inherit;font-weight:600;cursor:pointer;background:white;border:1px solid #cbd5dc;color:#143d49;padding:8px 14px;border-radius:9px;text-decoration:none;text-align:center}
+button:hover,.pick:hover,.link:hover{filter:brightness(.96)}button:focus-visible,input:focus-visible,.pick:focus-within,a:focus-visible{outline:3px solid #4191ff;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}#lang{font-size:14px;padding:6px 16px}
+h1,h2,h3,p{margin:0}
+.intro{padding:32px 0 25px}.intro p{font-size:16px;color:#475f70;max-width:800px;margin-top:11px}
+h1{font-size:clamp(32px,4vw,48px);letter-spacing:-1.8px;line-height:1.12}
+.grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:20px}
+section{padding:25px 26px;background:white;border:1px solid #d6dfe5;border-radius:18px;min-width:0}
+h2{font-size:20px;letter-spacing:-.45px}
+#clear{border:none;color:#506672;padding:4px 0;font-size:13px}.drop{background:#f2f8fb;border:1px dashed #85aabb;gap:12px;border-radius:11px;padding:15px;margin:16px 0 8px;flex-wrap:wrap}
+.drop.over{border-color:#137989;background:#e3f6f1}.drop strong{display:block;overflow-wrap:anywhere}.pick{position:relative;font-size:14px;white-space:nowrap;padding:9px 12px}
+#file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+label.field{display:block;margin-top:16px;font-size:14px;font-weight:600}input[type=text]{width:100%;font:inherit;font-weight:400;background:#fff;color:#122e38;border:1px solid #b6c7cf;padding:11px 12px;margin-top:5px;border-radius:8px}
+.actions{margin-top:21px;flex-wrap:wrap}.primary{color:white;background:#17594e;border-color:#17594e;flex-grow:1}
+#result{position:relative;overflow:hidden}#result h2{font-size:27px;letter-spacing:-.9px;line-height:1.22}
+.eyebrow{font-size:12px;color:#526775;text-transform:uppercase;font-weight:700;letter-spacing:1.3px;margin-bottom:11px}
+#summary{margin-top:6px}.tag{background:#fdf2df;color:#934604;padding:6px 11px;border-radius:8px;font-weight:650;font-size:13px;white-space:nowrap}
+.tag.ok,.mark.ok{color:#136656;background:#e1f5ee}.mark{border-radius:50%;width:22px;height:22px;display:grid;place-items:center;color:#954607;background:#fef1da;font-weight:700;font-size:14px}
+#rows{margin:15px 0 12px}.row{display:grid;grid-template-columns:22px 1fr;gap:11px;border-top:1px solid #e4e9ed;padding:10px 0}
+.row strong{font-size:14px;font-weight:650}.row p,#links{font-size:13px;color:#435d6c;overflow-wrap:anywhere}
+#links{padding:12px 14px;background:#f3f6f8;border-radius:10px}#links:empty{display:none}
+#links code{display:block;margin:3px 0 0;white-space:normal;font:13px/1.6 Consolas,monospace;color:#143d55}
+#message:not(:empty){margin-top:12px;color:#9a3818;font-size:14px}
+.next{background:#142f49;color:white;padding:24px 29px;margin:19px 0;display:flex;gap:22px;align-items:center;justify-content:space-between;border:none}
+.next p{color:#d7e4f3;max-width:690px;font-size:14px;margin-top:7px}.link{background:#bfeee3;color:#12344d;white-space:nowrap;padding:12px 17px}
+footer{align-items:flex-start;gap:20px}footer>p{max-width:775px}footer strong{white-space:nowrap}
+@media(max-width:870px){.grid{grid-template-columns:1fr}.next{align-items:flex-start;flex-direction:column;gap:15px}.meta small{display:none}.intro{padding:25px 0 19px}.link{white-space:normal}.brand{font-size:19px}footer{flex-direction:column;gap:5px}}
+@media(max-width:490px){section,.next{padding:19px 16px}.drop{padding:12px}#result .between{flex-wrap:wrap}h1{letter-spacing:-.9px}.brand svg{width:29px}.actions button{font-size:14px}#lang{padding:6px 10px}.intro p{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#123047"/><circle cx="20" cy="20" r="12" stroke="#5ddac8" fill="none" stroke-width="2"/><path d="M20 20L31 9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="4" fill="#5ddac8"/></svg>Button Check</div>
+<div class="meta"><small><i class="dot"></i><span data-t="local"></span></small><button id="lang"></button></div>
+</header>
+<div class="intro"><h1 data-t="headline"></h1><p data-t="intro"></p></div>
+<div class="grid">
+<section>
+<div class="between"><h2 data-t="source"></h2><button id="clear" data-t="clear"></button></div>
+<div class="drop between" id="drop"><div><strong id="filename"></strong><small data-t="hint"></small></div><label class="pick"><span data-t="choose"></span><input id="file" type="file" accept=".htm,.html,.txt"></label></div>
+<p class="sub" data-t="privacy"></p>
+<label class="field"><span data-t="url"></span><input type="text" autocomplete="off" spellcheck="false" id="url" maxlength="512" placeholder="https://shop.example/items/cup"></label>
+<label class="field"><span data-t="label"></span><input type="text" autocomplete="off" spellcheck="false" maxlength="100" id="label" placeholder="Buy now"></label>
+<label class="field"><span data-t="dest"></span><input type="text" autocomplete="off" spellcheck="false" maxlength="512" id="dest" placeholder="https://shop.example/buy/cup"></label>
+<div class="actions"><button class="primary" id="run" data-t="run"></button><button id="demo"></button></div>
+<p role="alert" id="message"></p>
+</section>
+<section id="result" aria-live="polite" aria-atomic="true">
+<div class="eyebrow" id="mode"></div>
+<div class="between"><h2 id="summaryTitle"></h2><span class="tag" id="tag"></span></div>
+<p id="summary" class="sub"></p>
+<div id="rows"></div>
+<div id="links"></div>
+</section>
+</div>
+<section class="next">
+<div><h2 data-t="next"></h2><p data-t="service"></p></div>
+<a class="link" id="online" rel="noreferrer noopener" target="_blank" data-t="try"></a>
+</section>
+<footer><strong>CartBeacon · 1.0</strong><p data-t="limit"></p></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const words={
+ local:['Runs offline','离线运行'],lang:['简体中文','English'],headline:['Where does your buy button go?','购买按钮会把顾客带到哪里？'],
+ intro:['Check a saved public product page before launch. The example has two “Buy now” links. One points to last season’s mug.','上线前，检查已保存的公开商品页。示例中有两个“Buy now”链接，其中一个仍指向上季的杯子。'],
+ source:['Product page','商品页'], clear:['Clear','清空'], hint:['Drop one UTF-8 HTML file · Up to 2 MB','拖入一份 UTF-8 HTML，最大 2 MB'],choose:['Choose file','选择文件'],
+ privacy:['Use public, signed-out HTML only. No account pages, personal data, keys or private links. Files stay in this tab.','仅使用未登录的公开 HTML。请勿放入账号页、个人数据、密钥或私密链接。文件只在当前页面处理。'],
+ url:['Original page URL','商品页原始网址'],label:['Exact button text','按钮完整文案'],dest:['Expected destination URL','预期跳转网址'],run:['Check links','检查链接'],
+ next:['Could a shopper actually tap it?','顾客真的能点到按钮吗？'],
+ service:['Request one free CartBeacon browser check at 390 px and 1440 px. Verify your public page with a meta tag. Read the private, plain-language report online. No file is sent.','免费申请一次 CartBeacon 浏览器巡检，检查 390 和 1440 像素两种宽度。用 meta 标签验证公开页面后，可在线查看清晰的专属报告。不会发送本地文件。'],
+ try:['Request a free check ↗','免费申请巡检 ↗'],
+ limit:['This tool reads static anchor markup only. It never opens a product link, runs imported scripts, renders CSS, verifies availability or attempts checkout. The optional CartBeacon link opens a website.','只检查静态链接标记，不打开商品链接，不执行导入脚本，不渲染样式，不核实库存和支付。点击可选的巡检入口才会打开外部网站。'],
+ initial:['Example · mug.html','演示 · mug.html'],fileLoaded:['Local file ready','本地文件已就绪'],none:['No page selected','尚未选择页面'],
+ fix:['Fix example','修正示例'],reset:['Load example','载入示例'],fileError:['Choose one UTF-8 .htm, .html or .txt file up to 2 MB.','请选择一份 2 MB 以内的 UTF-8 .htm、.html 或 .txt 文件。'],
+ private:['This file may contain account fields or private values. Use a clean public page instead.','该文件疑似含账号字段或私密值，请改用干净的公开页面。'],
+ invalid:['Enter both full HTTPS URLs without credentials or query strings, plus the exact button text.','请填写完整按钮文案和两个 HTTPS 网址，网址中不要带身份信息和查询参数。'],
+ waiting:['Ready for a check','等待检查'],pending:['Choose a file and verify the three fields, then check links.','选择文件并核实三个输入框，再检查链接。'],
+ sample:['Interactive example','可操作示例'],result:['Local report','本地报告'],review:['Review your links','请复查链接'],ok:['Links match','链接一致'],
+ good:['Check the layout in a browser before publishing.','发布前请继续在浏览器中核对布局。'],bad:['Look for a stale link in the header, product card or sticky footer.','检查页头、商品卡片或悬浮底栏中是否残留旧链接。'],
+ missing:['No matching link found. Check the label or a script-driven button.','未发现匹配的链接。请检查按钮文案，或确认是否依赖脚本跳转。'],
+ match:['Button text','按钮文案'],target:['Destination','目标网址'],unique:['Agreement across links','同名链接一致性'],access:['Inline restrictions','行内限制'],found:['Resolved links, in document order','按页面顺序解析的链接'],
+ blocked:['Restricted or unsupported link','受限或不支持的链接'],
+ limitNodes:['This page is too complex. Try an HTML excerpt containing the product links.','页面结构过大，请只保留含商品链接的 HTML 片段。'],
+ invalidBase:['The HTML sets a different or unsupported base URL. Use a snapshot with a known base.','页面另设了不同或不支持的基准网址，请使用基准明确的页面。']
+}
+let zh=false,mode='empty',items=[],ready=false,version=0,notice=''
+const t=(en,cn)=>zh?cn:en
+const w=k=>t(...words[k])
+const tidy=s=>String(s||'').replace(/\s+/gu,' ').trim()
+const blocked=/^(?:javascript|data|file|blob|mailto|tel):/i
+function publicURL(value,base){
+ if (!value || value.length>1200 || /[\u0000-\u001f\\?#]/.test(value) || blocked.test(value) || (!base && !/^https:\/\//i.test(value))) return null
+ try {
+   const url=base?new URL(value,base):new URL(value)
+   if (url.protocol!=='https:' || url.username || url.password || url.port || url.search || url.hash ||
+       !url.hostname.includes('.') || /(?:^|\/)(?:login|password|logout|account|orders?|private|token|auth|reset|callback|admin)(?:\/|$)/i.test(url.pathname) ||
+       /[%][0-9a-f]{2}(?:[%][0-9a-f]{2}){12,}|[A-Za-z0-9_-]{40,}/i.test(url.pathname)) return null
+   return url.href
+ } catch {return null}
+}
+function parse(source){
+ // Content stays in an inert template fragment. No imported node is attached to the live DOM.
+ if (/type\s*=\s*['"]?password\b|\b(?:access_token|api[_-]?key|csrf[_-]?token|session[_-]?id)\b|-----BEGIN [A-Z ]*PRIVATE KEY-----/i.test(source)) throw Error('private')
+ const fragment=document.createElement('template')
+ fragment.innerHTML=source
+ const root=fragment.content
+ if (root.querySelectorAll('*').length>24000 || root.querySelectorAll('a').length>2000) throw Error('limitNodes')
+ if (root.querySelector('input[type=password i],input[autocomplete^="cc-" i],input[autocomplete="current-password" i]')) throw Error('private')
+ const base=root.querySelector('base[href]')?.getAttribute('href')
+ if(base!==undefined) throw Error('invalidBase')
+ for(const node of root.querySelectorAll('script,style,noscript,template,iframe,object,svg,math,form input')) node.remove()
+ return Array.from(root.querySelectorAll('a'),node=>{
+   const text=tidy(node.textContent)
+   let restricted=Boolean(node.closest('[hidden],[inert],[disabled],[aria-disabled="true" i],[aria-hidden="true" i],[download]'))
+   let parent=node,depth=0
+   while(parent && !restricted){
+     const s=parent.style
+     restricted=++depth>64 || Boolean(s && (s.display==='none'||s.visibility==='hidden'||s.pointerEvents==='none'||s.opacity==='0'))
+     parent=parent.parentElement
+   }
+   const href=node.getAttribute('href')?.trim()||''
+   return {text,href:href.length>1200 || /[?#]/.test(href)?'':href,restricted}
+ })
+}
+function line(title,success,note){
+ const wrap=document.createElement('div'),icon=document.createElement('span'),content=document.createElement('div')
+ wrap.className='row'
+ icon.className='mark'+(success?' ok':'')
+ icon.textContent=success?'✓':'!'
+ const head=document.createElement('strong'),detail=document.createElement('p')
+ head.textContent=title
+ detail.textContent=note
+ content.append(head,detail)
+ wrap.append(icon,content)
+ $('rows').append(wrap)
+}
+function render(){
+ document.documentElement.lang=zh?'zh-Hans':'en'
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=w(el.dataset.t))
+ $('lang').textContent=w('lang')
+ $('filename').textContent=w(mode==='empty'?'none':mode==='local'?'fileLoaded':'initial')
+ $('demo').textContent=w(mode==='sample'?'fix':'reset')
+ $('online').href='https://waycheck-labs.xiayi-3251.chatgpt.site/cartbeacon?lang='+(zh?'zh':'en')+'&via=github'
+ $('message').textContent=notice?w(notice):''
+ $('rows').replaceChildren()
+ $('links').replaceChildren()
+ $('tag').hidden=true
+ $('mode').textContent=w(['sample','fixed'].includes(mode)?'sample':'result')
+ $('summaryTitle').textContent=w('waiting')
+ $('summary').textContent=w('pending')
+ if(!ready) return
+ const url=publicURL($('url').value.trim()),expected=publicURL($('dest').value.trim()),label=tidy($('label').value)
+ if(!url || !expected || !label){$('message').textContent=w('invalid');return}
+ const found=items.filter(x=>x.text===label)
+ const urls=found.map(x=>publicURL(x.href,url))
+ const n=found.length,exact=urls.filter(x=>x===expected && x!==url).length
+ const distinct=new Set(urls.filter(Boolean)).size,ok=n>0 && exact===n && !found.some(x=>x.restricted)
+ const limited=found.filter(x=>x.restricted).length
+ $('tag').hidden=false
+ $('tag').className='tag'+(ok?' ok':'')
+ $('tag').textContent=t(exact+'/'+n+' on target',exact+'/'+n+' 目标正确')
+ $('summaryTitle').textContent=w(ok?'ok':'review')
+ $('summary').textContent=w(n===0?'missing':ok?'good':'bad')
+ line(w('match'),n>0,t('Found '+n+' exact matches in the link text.','精确匹配 '+n+' 个链接，仅比较文本标记。'))
+ line(w('target'),n>0&&exact===n,t(exact+' of '+n+' point to the expected HTTPS page.',n+' 个中有 '+exact+' 个指向预期 HTTPS 页面。'))
+ line(w('unique'),distinct===1 && urls.every(Boolean),t(distinct+' distinct supported destinations. Check every copy of the button.','共有 '+distinct+' 个不同的有效目标，请核对每个同名按钮。'))
+ line(w('access'),n>0&&limited===0,t(limited+' hidden, disabled or set to download. Class rules are not evaluated.','发现 '+limited+' 个隐藏、禁用或下载标记。未分析样式类。'))
+ if(n){
+   $('links').textContent=w('found')
+   urls.slice(0,10).forEach((v,i)=>{
+     const code=document.createElement('code')
+     code.textContent=(i+1)+'. '+(v===expected && v!==url?'✓ ':'! ')+(v||w('blocked'))
+     $('links').append(code)
+   })
+   if(n>10) $('links').append(t('First 10 shown.','仅显示前 10 条。'))
+ }
+}
+function clear(code=''){
+ version++
+ mode='empty';notice=code;items=[];ready=false
+ for(const field of ['file','url','label','dest'])$(field).value=''
+ render()
+}
+function example(fixed){
+ clear()
+ mode=fixed?'fixed':'sample'
+ $('url').value='https://shop.example/items/mug'
+ $('label').value='Buy now'
+ $('dest').value='https://shop.example/buy/mug'
+ items=parse('<a href="/buy/mug">Buy now</a><a href="/buy/'+(fixed?'mug':'old-mug')+'">Buy now</a>')
+ ready=true;render()
+}
+async function load(files){
+ const f=files[0]
+ clear()
+ const token=version
+ if(files.length!==1 || !f || f.size>2000000 || !f.size || !/\.(html?|txt)$/i.test(f.name))return clear('fileError')
+ try{
+   const source=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())
+   if(token!==version)return
+   items=parse(source)
+   mode='local';render()
+ }catch(e){if(token===version)clear(['private','limitNodes','invalidBase'].includes(e.message)?e.message:'fileError')}
+}
+$('lang').onclick=()=>{zh=!zh;render()}
+$('clear').onclick=()=>clear()
+$('demo').onclick=()=>example(mode==='sample')
+$('run').onclick=()=>{ready=mode!=='empty';notice=ready?'':'none';render()}
+for(const id of ['url','label','dest'])$(id).oninput=()=>{ready=false;notice='';render()}
+$('file').onchange=e=>load(Array.from(e.target.files))
+for(const event of ['dragover','drop'])window.addEventListener(event,e=>e.preventDefault())
+$('drop').ondragover=()=>{$('drop').classList.add('over')}
+$('drop').ondragleave=()=>{$('drop').classList.remove('over')}
+$('drop').ondrop=e=>{$('drop').classList.remove('over');load(Array.from(e.dataTransfer.files))}
+example(false)
+</script>
+</body>
+</html>
