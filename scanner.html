@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'">
+<title>扫码枪键盘自检 · USB / 蓝牙扫码枪测试 | WayCheck Labs</title>
+<meta name="description" content="离线测试键盘模式扫码枪的前导零、Enter 或 Tab 结束键、字符间隔与重复扫码。不上传条码。Offline keyboard barcode scanner tester.">
+<style>
+:root{--paper:#f3f5f1;--ink:#152e2e;--muted:#546b67;--line:#dce4de;--pine:#106651;--mint:#cbf8aa;--amber:#a7570e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button,select,a{touch-action:manipulation}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #47a180;outline-offset:4px}button:hover{filter:brightness(.96)}h1,h2,h3,p,ol{margin:0}main,nav,footer{max-width:1120px;margin:auto;padding:0 28px}header{background:white;border-bottom:1px solid var(--line)}
+nav,.row,.brand,.switch,.actions,.field-label,.legend,.links{display:flex;align-items:center;gap:12px}.row,nav,.field-label{justify-content:space-between}nav{min-height:70px}.brand{font-size:18px;font-weight:720;letter-spacing:-.45px}.brand svg{flex:none}.switch{background:#eef3ef;padding:3px;border-radius:9px;gap:2px}.switch button{padding:5px 12px;border:0;background:transparent;color:var(--muted);border-radius:7px;font-size:13px;font-weight:600}.switch button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #17342e21}
+.intro{padding:35px 0 24px;align-items:flex-end}.intro h1{font-size:clamp(30px,4.2vw,42px);letter-spacing:-1.4px;line-height:1.2}.intro p{margin-top:8px;color:var(--muted)}.actions{flex-wrap:wrap;gap:8px}.btn,.choice{border:1px solid #ccd9d1;border-radius:9px;background:#fff;padding:9px 15px;font-size:14px;font-weight:580}.demo{border-color:#cde5da;background:#e0efe6;color:#125d4a}
+.board{display:grid;grid-template-columns:36% minmax(0,1fr);gap:18px;align-items:stretch}.left{display:flex;flex-direction:column;gap:15px;min-width:0}.panel{border:1px solid var(--line);border-radius:19px;background:#fff;padding:23px;min-width:0;box-shadow:0 3px 9px #073b2503}.target{background:linear-gradient(125deg,#103636,#12433f);padding:24px;color:white;border:none}.field-label{color:#ccdfd9;font-size:13px;margin-bottom:24px}.field-label strong{font-weight:560}.state{display:flex;align-items:center;gap:8px;font-size:13px;color:#d3e7df}.state:before,.legend i:before{content:"";display:inline-block;background:#9fbbb3;width:7px;height:7px;border-radius:100%}.target:focus-within .state:before{background:var(--mint);box-shadow:0 0 0 4px #c0fc9e20}
+.receiver{display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:148px;padding:22px 12px;gap:14px;border-radius:14px;background:#ffffff08;border:1.5px dashed #80a8a0;position:relative;text-align:center;cursor:text}.receiver:focus-within{border:1.5px solid var(--mint);box-shadow:0 0 0 3px #cbf8aa1a;background:#243d33}.bars{height:40px;width:98px;position:relative;background:repeating-linear-gradient(90deg,#edfff7 0 3px,transparent 3px 6px,#edfff7 6px 7px,transparent 7px 10px,#edfff7 10px 16px,transparent 16px 18px,#edfff7 18px 20px,transparent 20px 25px)}.bars:after{content:"";position:absolute;top:18px;left:-10px;right:-10px;height:2px;background:#fc8b6d;box-shadow:0 0 8px #ff9564}.receiver:focus-within .bars:after{background:var(--mint)}.receiver strong{font-size:19px;line-height:1.4;letter-spacing:-.15px}#reader{margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;cursor:text}#status{font-size:13px;min-height:43px;color:#c9e0d9;margin-top:14px;line-height:1.6}.finish{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:15px;border-top:1px solid #ffffff30;font-size:13px}.choice{background:#f5fcf6;color:#133d34;font-size:13px;padding:6px 11px;max-width:112px}.privacy{display:flex;flex-direction:column;gap:8px;flex:1}.privacy h2,.insight h2{font-size:16px;display:flex;align-items:center;gap:8px}.privacy svg{color:var(--pine)}.privacy p,.insight p{font-size:14px;color:var(--muted);line-height:1.7}
+.measure{padding:25px 27px;display:flex;flex-direction:column}.measure h2{font-size:19px;letter-spacing:-.3px}.badge{font-size:12px;font-weight:600;line-height:1.4;padding:6px 12px;background:#f0f4f1;border-radius:20px;color:#566e68}.badge[data-kind=demo]{color:#884711;background:#fff0d9}.badge[data-kind=live]{color:#17624e;background:#e3f6e9}
+.metrics{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{background:#f5f7f4;padding:14px;border-radius:12px;min-width:0}.metric span{display:block;color:#516763;font-size:13px}.metric b{display:block;overflow-wrap:anywhere;font-size:clamp(20px,2vw,27px);letter-spacing:-.5px;line-height:1.35;margin:6px 0 0}.metric:nth-child(3) b,.metric:nth-child(4) b{color:var(--pine)}
+.chart{padding:20px 0}.chart h3{font-size:15px;font-weight:650}.legend{font-size:12px;color:var(--muted);gap:7px}.legend i:before{background:#e68b4c}.legend i{display:flex}.plot{height:78px;display:flex;gap:4px;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0 24px,#e1e7e2 24px 25px);margin:10px 0 6px}.plot b{display:block;width:100%;max-width:52px;border-radius:4px 4px 0 0;background:#539685}.plot b.max{background:#e38b4d}.plot span{align-self:center;font-size:13px;padding:2px 10px;background:#fff;color:#687f77}.sub{font-size:12px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}.insight{padding:16px 18px;background:#edf6f0;border-radius:12px;margin-top:auto}.insight p{margin-top:4px;color:#345a4f}.insight[data-warn=true]{background:#fff4e5}.insight[data-warn=true] p{color:#87400c}
+.how{margin-top:18px;padding:19px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.how h3{font-size:14px;margin-bottom:4px}.how h3 span:first-child{color:var(--pine);margin-right:9px;font-family:Consolas,monospace}.how p{font-size:13px;color:var(--muted)}footer{padding-top:21px;padding-bottom:24px;font-size:12px;color:var(--muted)}footer .row,.links{flex-wrap:wrap}a{color:var(--pine);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+@media(max-width:850px){.board{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column;padding:23px 0 16px}.left{display:contents}.target{grid-row:1}.board{gap:12px}.measure{grid-row:2}.privacy{grid-row:3}.how{grid-template-columns:1fr;gap:14px;margin-top:12px}.receiver{min-height:110px;padding:17px 10px;gap:12px}.bars{height:30px;width:75px}.bars:after{top:14px}.field-label{margin-bottom:16px}#status{min-height:0;margin:12px 0}.panel{padding:19px}.metrics{margin-top:14px}main,nav,footer{padding-left:16px;padding-right:16px}nav{min-height:58px}.intro p{font-size:14px}.brand{font-size:16px;gap:7px}.switch button{padding:5px 9px}.metric{padding:11px}.metric span{font-size:12px}}
+@media(max-width:460px){.metrics{grid-template-columns:1fr 1fr;gap:7px}.panel{padding:16px}.chart .row{flex-wrap:wrap;gap:4px}.plot{height:65px;gap:2px}.intro h1{letter-spacing:-.9px}.intro .btn{font-size:13px}.legend{font-size:11px}.state{font-size:12px}.field-label{gap:6px}.measure h2{font-size:17px}.metric b{font-size:21px}.metric span{font-size:12px}}
+</style>
+</head>
+<body>
+<header><nav>
+ <div class="brand"><svg width="33" height="33" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#113b37"/><path d="M8 9v16m4-16v16m5-16v16m5-16v16m4-16v16" stroke="#c8faa9" stroke-width="2"/><path d="M5 17h24" stroke="#ffad75" stroke-width="2"/></svg>WayCheck Labs</div>
+ <div class="switch" aria-label="Language"><button id="zh" lang="zh" aria-pressed="true">中文</button><button id="en" lang="en" aria-pressed="false">EN</button></div>
+</nav></header>
+<main>
+ <section class="intro row"><div><h1 data-en="Barcode scanner test">扫码枪键盘自检</h1><p data-en="Check USB or Bluetooth scanners in keyboard mode. No installation required.">检测 USB 或蓝牙扫码枪的键盘输入模式，免安装，支持离线使用。</p></div>
+ <div class="actions"><button class="btn demo" id="demo" data-en="Run sample">试用虚构示例</button><button class="btn" id="reset" data-en="Reset">重置</button></div></section>
+ <div class="board">
+  <div class="left">
+   <section class="target panel">
+    <div class="field-label"><strong data-en="Keyboard mode">键盘模式</strong><span class="state" id="state"></span></div>
+    <label class="receiver" for="reader">
+     <span class="bars" aria-hidden="true"></span><strong id="prompt"></strong>
+     <input id="reader" type="text" readonly autocomplete="off" inputmode="none" spellcheck="false" aria-labelledby="prompt" aria-describedby="status">
+    </label>
+    <p id="status" aria-live="polite"></p>
+    <label class="finish"><span data-en="End after silence">静默结束等待时间</span><select id="timeout" class="choice"><option>250 ms</option><option selected>500 ms</option><option>1000 ms</option><option>2000 ms</option></select></label>
+   </section>
+   <section class="panel privacy"><h2><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 1 16 4v5q0 6-7 10Q2 15 2 9V4Z"/><path d="m5.2 9.5 2.4 2.4 5-5"/></svg><span data-en="Your scan stays local">只在本地检测</span></h2>
+    <p data-en="Only the focused box receives keys. No barcode is displayed, saved or sent. A temporary match token expires after 60 seconds. Use a test label and never type a password.">仅在上框聚焦时接收按键。原码不回显、不存盘、不发送。同码比较用的临时标记 60 秒后失效。请用测试标签，勿输入密码。</p>
+   </section>
+  </div>
+  <section class="panel measure">
+   <div class="row"><h2 data-en="Latest scan">本次检测</h2><span class="badge" id="badge"></span></div>
+   <div class="metrics" aria-live="polite">
+    <div class="metric"><span data-en="Characters">字符数</span><b id="size">—</b></div>
+    <div class="metric"><span data-en="Leading zeros">前导零个数</span><b id="zeros">—</b></div>
+    <div class="metric"><span data-en="End key">结束方式</span><b id="end">—</b></div>
+    <div class="metric"><span data-en="vs. previous">与上次比较</span><b id="same">—</b></div>
+    <div class="metric"><span data-en="Mean key gap">平均字符间隔</span><b id="avg">—</b></div>
+    <div class="metric"><span data-en="Between scans">两次扫码间隔</span><b id="gap">—</b></div>
+   </div>
+   <div class="chart">
+    <div class="row"><h3 data-en="Time between characters">连续字符间隔</h3><span class="legend"><i></i><span id="longest"></span></span></div>
+    <div class="plot" id="plot" role="img"></div>
+    <p class="sub" id="sub"></p>
+   </div>
+   <div id="advice" class="insight"><h2 id="tip"></h2><p id="detail"></p></div>
+  </section>
+ </div>
+ <section class="panel how">
+  <div><h3><span>01</span><span data-en="Check the label">核对标签</span></h3><p data-en="Start with a known test label such as 000152. Expect six characters and three leading zeros. Check keyboard layout and scanner prefixes if they differ.">可先用 000152 测试，应有 6 个字符、3 个前导零。结果不符时，核对扫码枪的前缀和键盘布局。</p></div>
+  <div><h3><span>02</span><span data-en="Check the suffix">确认结束键</span></h3><p data-en="Enter keeps focus. Tab moves on as usual. Silence means the test saw neither key before timeout. Try a longer wait if a scan splits.">回车会保留焦点，Tab 会按正常顺序移走焦点。静默结束表示超时前没收到这两个键。若一次被拆成多次，请调长等待时间。</p></div>
+  <div><h3><span>03</span><span data-en="Repeat the scan">再扫一次</span></h3><p data-en="Scan the same test label twice. The scan gap runs from the previous last character to the next first character. A match alone cannot identify an accidental duplicate.">连续扫两次同一测试标签。扫码间隔从上次末字符算到这次首字符。同码也可能是同款多件，请结合现场操作判断。</p></div>
+ </section>
+</main>
+<footer><div class="row"><span data-en="Free standalone test · Built by the makers of CountDock">独立免费工具 · 由盘点台 CountDock 团队制作</span>
+ <div class="links"><a href="https://waycheck-labs.xiayi-3251.chatgpt.site/countdock?lang=zh&amp;via=github" target="_blank" rel="noreferrer noopener" data-en="Our paid stock-count component ↗">了解自家付费盘点组件 ↗</a></div></div></footer>
+<script>
+'use strict'
+const by = id => document.getElementById(id)
+const reader=by('reader')
+const labels=Array.from(document.querySelectorAll('[data-en]')).map(el=>[el,el.textContent])
+let en=false, captured=[], times=[], delay, expiry, generation=0, run=0, display=null, key=null, previous=null, queue=Promise.resolve()
+const lang=(zh,english)=>en?english:zh
+const ms=n=>n==null?'—':(Math.round(n*10)/10)+' ms'
+const focused=()=>document.activeElement===reader
+function inputLabel(message=''){
+  by('state').textContent=focused()?lang('已聚焦','Focused'):lang('未聚焦','Not focused')
+  by('prompt').textContent=focused()?(captured.length?lang('收到 ','Received ')+captured.length+lang(' 个字符',' characters'):lang('现在请扫码','Scan now')):lang('点击此处，开始检测','Click here to start')
+  by('status').textContent=message || (focused()?lang('扫一张测试标签。按 Esc 取消本次输入。','Scan a test label. Press Esc to discard this scan.'):lang('点选上方虚线框，再用扫码枪输入。移开焦点即停止接收。','Focus the box, then scan. Leaving the box stops input.'))
+}
+function advice(title,detail,warn=false){
+  by('tip').textContent=title;by('detail').textContent=detail;by('advice').dataset.warn=String(warn)
+}
+function render(){
+  const r=display, gaps=r?r.gaps:[], peak=gaps.length?Math.max(...gaps):null
+  by('badge').textContent=!r?lang('等待输入','Waiting'):r.demo?lang('虚构示例','Sample data'):lang('实测 · 第 ','Live · #')+r.index+lang(' 次','')
+  by('badge').dataset.kind=!r?'idle':r.demo?'demo':'live'
+  by('size').textContent=r?r.size:'—'
+  by('zeros').textContent=r?r.zeros:'—'
+  by('end').textContent=!r?'—':r.end==='idle'?lang('静默结束','Silence'):r.end
+  by('same').textContent=!r?'—':r.demo?lang('同码','Same'):r.same==null?(r.unavailable?lang('不可用','Unavailable'):lang('暂无对照','No prior')):r.same?lang('同码','Same'):lang('不同码','Different')
+  by('avg').textContent=ms(gaps.length?gaps.reduce((sum,x)=>sum+x,0)/gaps.length:null)
+  by('gap').textContent=ms(r?r.gap:null)
+  by('longest').textContent=lang('最长 ','Longest ')+ms(peak)
+  const plot=by('plot');plot.replaceChildren()
+  if(!gaps.length){const msg=document.createElement('span');msg.textContent=lang('至少输入两个字符后显示','Enter at least two characters');plot.append(msg)}
+  const shown=gaps.slice(-40)
+  shown.forEach((n,i)=>{
+    const bar=document.createElement('b');bar.style.height=Math.max(4,n/Math.max(peak,1)*94)+'%'
+    if(n===peak)bar.className='max'
+    bar.title='#'+(gaps.length-shown.length+i+1)+' · '+ms(n);plot.append(bar)
+  })
+  plot.setAttribute('aria-label',lang('字符间隔 ','Key intervals ')+shown.map(ms).join(', '))
+  by('sub').textContent=!r?lang('结束键不计入字符数。','Suffix keys are excluded.'):lang('首尾字符耗时 ','First to last ')+ms(r.duration)+lang('　·　结束键延迟 ',' · Suffix delay ')+ms(r.tail)+(gaps.length>40?lang('　·　图示最后 40 段',' · Last 40 shown'):'')
+  if(!r)advice(lang('如何判断输入是否完整？','How do I check the input?'),lang('先确认标签字符数和前导零，再看结束方式。没有设备时可试用虚构示例，或用实体键盘输入。','Compare length and leading zeros with the label, then check the suffix. Try the sample or a physical keyboard if no scanner is available.'))
+  else if(r.demo)advice(lang('示例 · 同一标签连续扫描两次','Example · two scans of one label'),lang('模拟标签 000152 以 Enter 结束，第二次在 420 ms 后开始。点击扫码框即可实测。','The sample 000152 ends with Enter. The next scan starts 420 ms later. Focus the box for a real test.'))
+  else if(r.end==='idle')advice(lang('未检测到 Enter 或 Tab','No Enter or Tab detected'),lang('如需自动提交，可查设备手册设置回车后缀。若字符不全，先延长静默等待。','For automatic submission, check the scanner manual for an Enter suffix. If characters are missing, try a longer silence timeout.'),true)
+  else if(r.end==='Tab')advice(lang('收到 Tab，已允许焦点移走','Tab received, focus moved'),lang('继续扫码前请重新点击输入框。业务系统如需停留在原框，可考虑改用 Enter 后缀。','Refocus the box before scanning again. Consider Enter if your workflow needs to stay in the same field.'))
+  else if(r.same===true)advice(lang('两次输入一致','Two matching scans'),lang('结合上方扫码间隔，比较正常连扫与误触的时间差。避免把同款多件一并过滤。','Compare the gap for deliberate repeats with accidental ones. Avoid filtering real units of the same item.'))
+  else advice(lang('已收到回车结束键','Enter detected'),lang('可在 60 秒内再扫同一张标签，核对输入是否一致。间隔基于浏览器事件，不能替代硬件测速。','Repeat the label within 60 seconds to compare. Browser timings are estimates, not hardware benchmarks.'))
+}
+function discard(){
+  clearTimeout(delay);captured.fill('');captured=[];times=[]
+}
+function forget(){
+  clearTimeout(expiry);previous=null;key=null
+}
+function reset(){
+  generation++;run=0;display=null;queue=Promise.resolve();discard();forget();inputLabel();render()
+}
+function finish(end,at){
+  if(!captured.length)return
+  const epoch=generation, first=times[0], last=times[times.length-1]
+  let zeros=0
+  while(captured[zeros]==='0')zeros++
+  const data=new TextEncoder().encode(captured.join(''))
+  const scan={index:++run,size:captured.length,zeros,end,duration:last-first,tail:end==='idle'?null:at-last,gaps:times.slice(1).map((v,i)=>v-times[i]),gap:null,same:null}
+  discard();inputLabel(lang('已完成检测。可继续扫描，或移开焦点停止。','Scan complete. Repeat, or leave the box to stop.'))
+  // Destroy the temporary input bytes immediately after passing them to Web Crypto.
+  // A non-exportable session key allows equality checks without storing the codes.
+  queue=queue.then(async()=>{
+    if(epoch!==generation){data.fill(0);return}
+    if(previous&&first-previous.at>60000)forget()
+    if(previous)scan.gap=Math.max(0,first-previous.at)
+    let tag=null
+    try{
+      if(!globalThis.crypto?.subtle)throw new Error()
+      const localKey=key || await crypto.subtle.generateKey({name:'HMAC',hash:'SHA-256'},false,['sign'])
+      if(epoch!==generation)return
+      key=localKey
+      const result=crypto.subtle.sign('HMAC',localKey,data)
+      data.fill(0)
+      tag=new Uint8Array(await result)
+      if(epoch!==generation)return
+      if(previous?.tag)scan.same=tag.every((n,i)=>n===previous.tag[i])
+    }catch{scan.unavailable=true}
+    finally{data.fill(0)}
+    if(epoch!==generation)return
+    previous={tag,at:last};clearTimeout(expiry);expiry=setTimeout(forget,60000)
+    display=scan;render()
+  })
+}
+reader.addEventListener('focus',()=>inputLabel())
+reader.addEventListener('blur',()=>{
+  const pending=captured.length>0
+  discard();inputLabel(pending?lang('已离开输入框，本次未完成的输入已丢弃。','Incomplete scan discarded on blur.'):'')
+})
+reader.addEventListener('keydown',event=>{
+  if(!focused()||event.isComposing||event.repeat)return
+  if(event.ctrlKey||event.metaKey||event.altKey){
+    if(event.key.toLowerCase()==='v')inputLabel(lang('粘贴无法测量按键间隔，请扫码或使用键盘。','Paste cannot measure key timing. Scan or use a keyboard.'))
+    return
+  }
+  const k=event.key, at=performance.now()
+  if(k==='Escape'||k==='Backspace'){
+    event.preventDefault();discard();inputLabel(lang('已取消本次输入。','Scan discarded.'));return
+  }
+  if(k==='Enter'||k==='Tab'){
+    if(k==='Enter')event.preventDefault()
+    finish(k,at);return
+  }
+  if(Array.from(k).length!==1)return
+  event.preventDefault()
+  if(captured.length>=512){
+    discard();reader.blur();inputLabel(lang('超过 512 个字符，已丢弃。请检查扫码枪后缀。','Over 512 characters. Discarded. Check the suffix.'));return
+  }
+  if(display?.demo){display=null;render()}
+  captured.push(k);times.push(at)
+  clearTimeout(delay);delay=setTimeout(()=>finish('idle',performance.now()),parseInt(by('timeout').value,10))
+  inputLabel()
+})
+by('reset').addEventListener('click',()=>{reset();by('timeout').selectedIndex=1})
+by('demo').addEventListener('click',()=>{
+  reset();display={demo:true,size:6,zeros:3,end:'Enter',same:true,gap:420,tail:9,duration:42,gaps:[7,8,12,7,8]};render()
+})
+function changeLanguage(value){
+  en=value;document.documentElement.lang=en?'en':'zh-CN'
+  document.title=lang('扫码枪键盘自检 · USB / 蓝牙扫码枪测试 | WayCheck Labs','USB & Bluetooth barcode scanner test | WayCheck Labs')
+  for(const [el,zh] of labels)el.textContent=en?el.dataset.en:zh
+  by('en').setAttribute('aria-pressed',String(en));by('zh').setAttribute('aria-pressed',String(!en))
+  inputLabel();render()
+}
+by('zh').addEventListener('click',()=>changeLanguage(false))
+by('en').addEventListener('click',()=>changeLanguage(true))
+window.addEventListener('pagehide',reset)
+reset()
+</script>
+</body>
+</html>
