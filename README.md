@@ -39,4 +39,6 @@ We make both free tools. Our optional [CountDock component](https://waycheck-lab
 
 For a visual check, [CartBeacon](https://waycheck-labs.xiayi-3251.chatgpt.site/cartbeacon?via=github) offers a free one-page browser check at 390 and 1440 pixels for eligible public product pages. A verification meta tag is required. [中文巡检申请](https://waycheck-labs.xiayi-3251.chatgpt.site/cartbeacon?lang=zh&via=github)
 
-Built by WayCheck Labs with AI assistance. The downloadable tools contain no paid component, private report or monitoring backend.
+[WayCheck Labs](https://waycheck-labs.xiayi-3251.chatgpt.site/about?via=github) is an independent project maintained by [@liuguolai](https://github.com/liuguolai) with AI assistance. The downloadable tools contain no paid component, private report or monitoring backend.
+
+[维护者与支持渠道](https://waycheck-labs.xiayi-3251.chatgpt.site/about?lang=zh&via=github) · 免费工具遇到问题可在 Issues 中附上浏览器版本和虚构示例。请勿公开真实条码、订单、验证信息或报告链接。
