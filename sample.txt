@@ -1,0 +1,7 @@
+<main>
+  <h1>Clay mug</h1>
+  <a href="/buy/mug">Buy now</a>
+</main>
+<footer>
+  <a href="/buy/old-mug">Buy now</a>
+</footer>
