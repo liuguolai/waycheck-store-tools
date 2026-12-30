@@ -7,6 +7,8 @@ Two free, single-file tests for people building inventory and storefront pages. 
 | A keyboard scanner dropped the first zeros or moved focus to the next field. | [Barcode scanner test](https://waycheck-labs.xiayi-3251.chatgpt.site/barcode-scanner-test?via=github) | [scanner.html](scanner.html) |
 | Two “Buy now” buttons have the same label but one links to last season’s product. | [Buy button check](https://waycheck-labs.xiayi-3251.chatgpt.site/buy-button-check?via=github) | [button.html](button.html) |
 
+**Month-end warehouse bills** · [Free 3PL invoice reconciliation template for Excel](3pl-invoice-reconciliation/) · [海外仓拣货费与冲销核对表](3pl-invoice-reconciliation/3pl-pick-fee-check.xlsx)
+
 [Print a Code 128 test sheet (A4 PDF)](code128-test.pdf) · [Preview the test labels](code128-test.png) · [Download both offline tools (ZIP)](https://github.com/liuguolai/waycheck-store-tools/archive/refs/tags/v1.0.0.zip)
 
 Print at 100%. Compare the first two labels before importing inventory. Only the first should show three leading zeros. The third label begins with an uppercase A. Software decoding was checked with ZXing. Verify the printed labels on your own equipment.
